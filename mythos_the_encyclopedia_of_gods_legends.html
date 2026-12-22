@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MYTHOS — The Encyclopedia of Gods &amp; Legends</title>
+  <meta name="description" content="A luxury dark editorial encyclopedia of world mythologies, gods, creatures, and ancient epics featuring high-resolution photography." />
+
+  <!-- Google Fonts: Cinzel, Cormorant Garamond, Inter, Vazirmatn (Persian RTL) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0A0B',
+            surface: '#121214',
+            panel: '#17171A',
+            ivory: '#F4F1EA',
+            silver: '#9A9890',
+            gold: '#C5A46D',
+          },
+          fontFamily: {
+            display: ['Cormorant Garamond', 'serif'],
+            cinzel: ['Cinzel', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+            persian: ['Vazirmatn', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #0A0A0B;
+      --bg-surface: #121214;
+      --text-primary: #F4F1EA;
+      --text-muted: #9A9890;
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --accent-gold: #C5A46D;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html[dir="rtl"] body { font-family: 'Vazirmatn', 'Inter', sans-serif; }
+    html[dir="rtl"] .font-display,
+    html[dir="rtl"] .font-cinzel {
+      font-family: 'Vazirmatn', 'Cormorant Garamond', serif;
+      letter-spacing: 0 !important;
+    }
+
+    .hairline { border-color: var(--border-hairline); }
+    .hairline-t { border-top: 1px solid var(--border-hairline); }
+    .hairline-b { border-bottom: 1px solid var(--border-hairline); }
+    .hairline-l { border-left: 1px solid var(--border-hairline); }
+    .hairline-r { border-right: 1px solid var(--border-hairline); }
+
+    /* Sticky Glass Header */
+    #site-header.scrolled {
+      background: rgba(10, 10, 11, 0.84);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    /* Subtle Film Grain */
+    .editorial-grain {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      opacity: 0.03;
+      background-image: radial-gradient(#ffffff 0.6px, transparent 0.6px);
+      background-size: 3px 3px;
+    }
+
+    /* Editorial Photography Zoom & Grading */
+    .photo-img {
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+      filter: contrast(1.06) brightness(0.86) saturate(0.88);
+    }
+    .group:hover .photo-img {
+      transform: scale(1.06);
+      filter: contrast(1.1) brightness(0.95) saturate(1);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0A0A0B; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(197, 164, 109, 0.55); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Modal & Drawer Transitions */
+    #dossier-overlay { transition: opacity 0.35s ease, visibility 0.35s ease; }
+    #dossier-overlay.closed { opacity: 0; visibility: hidden; pointer-events: none; }
+    #dossier-panel { transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1); }
+    #dossier-overlay.closed #dossier-panel { transform: translateY(28px); }
+
+    #fav-drawer { transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+    #fav-drawer.closed { transform: translateX(102%); }
+    html[dir="rtl"] #fav-drawer { right: auto; left: 0; }
+    html[dir="rtl"] #fav-drawer.closed { transform: translateX(-102%); }
+
+    #mobile-menu { transition: opacity 0.3s ease, visibility 0.3s ease; }
+    #mobile-menu.closed { opacity: 0; visibility: hidden; pointer-events: none; }
+  </style>
+</head>
+<body class="bg-obsidian text-ivory selection:bg-gold/30 selection:text-ivory">
+
+  <div class="editorial-grain" aria-hidden="true"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. MINIMAL STICKY GLASS NAVIGATION BAR                                -->
+  <!-- ===================================================================== -->
+  <header id="site-header" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-6">
+      <a href="#top" class="font-cinzel text-lg sm:text-xl tracking-[0.28em] text-ivory hover:text-gold transition-colors shrink-0" data-i18n="brand">
+        MYTHOS
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-9 text-[12px] uppercase tracking-[0.18em] text-silver">
+        <a href="#mythologies" class="hover:text-ivory transition-colors" data-i18n="nav_mythologies">Mythologies</a>
+        <a href="#gods" class="hover:text-ivory transition-colors" data-i18n="nav_gods">Gods</a>
+        <a href="#creatures" class="hover:text-ivory transition-colors" data-i18n="nav_creatures">Creatures</a>
+        <a href="#stories" class="hover:text-ivory transition-colors" data-i18n="nav_stories">Stories</a>
+        <a href="#discovery" class="hover:text-ivory transition-colors" data-i18n="nav_discovery">Discovery</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="openSearch()" class="flex items-center gap-2.5 px-3 py-1.5 rounded-full border hairline text-xs text-silver hover:text-ivory hover:border-white/25 transition-colors" aria-label="Search">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <span class="hidden sm:inline" data-i18n="search_label">Search</span>
+          <kbd class="hidden md:inline-block text-[10px] tracking-wider text-silver/70 border hairline rounded px-1.5 py-0.5">⌘K</kbd>
+        </button>
+
+        <button onclick="openFavorites()" class="relative p-2 rounded-full text-silver hover:text-ivory transition-colors" aria-label="Favorites">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span id="fav-badge" class="hidden absolute top-0.5 right-0.5 min-w-[15px] h-[15px] px-1 rounded-full bg-gold text-obsidian text-[9px] font-semibold flex items-center justify-center">0</span>
+        </button>
+
+        <button onclick="toggleLanguage()" id="lang-toggle" class="px-3 py-1 rounded-full border hairline text-[11px] font-medium tracking-widest text-gold hover:bg-gold/10 transition-colors" aria-label="Toggle Language">
+          FA
+        </button>
+
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 text-silver hover:text-ivory" aria-label="Open Menu">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu" class="closed fixed inset-0 z-[60] bg-obsidian/98 backdrop-blur-xl flex flex-col justify-between p-8">
+    <div class="flex items-center justify-between">
+      <span class="font-cinzel text-lg tracking-[0.28em] text-ivory" data-i18n="brand">MYTHOS</span>
+      <button onclick="toggleMobileMenu()" class="p-2 text-silver hover:text-ivory text-xl" aria-label="Close">✕</button>
+    </div>
+    <nav class="flex flex-col gap-6 font-display text-4xl text-ivory">
+      <a href="#mythologies" onclick="toggleMobileMenu()" class="hover:text-gold transition-colors" data-i18n="nav_mythologies">Mythologies</a>
+      <a href="#gods" onclick="toggleMobileMenu()" class="hover:text-gold transition-colors" data-i18n="nav_gods">Gods</a>
+      <a href="#creatures" onclick="toggleMobileMenu()" class="hover:text-gold transition-colors" data-i18n="nav_creatures">Creatures</a>
+      <a href="#stories" onclick="toggleMobileMenu()" class="hover:text-gold transition-colors" data-i18n="nav_stories">Stories</a>
+      <a href="#discovery" onclick="toggleMobileMenu()" class="hover:text-gold transition-colors" data-i18n="nav_discovery">Discovery</a>
+    </nav>
+    <p class="text-xs text-silver tracking-widest uppercase">Vol. I — Photographic Edition</p>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. FULL-WIDTH CINEMATIC EDITORIAL HERO (REAL PHOTOGRAPHY)             -->
+  <!-- ===================================================================== -->
+  <section id="top" class="relative min-h-[100svh] w-full overflow-hidden flex flex-col justify-between pt-28 pb-10">
+    <!-- Full-Bleed Classical Marble Sculpture Photograph -->
+    <img
+      src="https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=2000&q=85"
+      onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1565008576549-57569a49371d?auto=format&fit=crop&w=1800&q=80';"
+      alt="Ancient classical Greek temple ruins at twilight"
+      class="absolute inset-0 w-full h-full object-cover object-center scale-[1.03] brightness-[0.42] contrast-[1.12] saturate-[0.72]"
+    />
+    <!-- Editorial Vignette Gradients -->
+    <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/70 to-transparent rtl:bg-gradient-to-l"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/45"></div>
+
+    <div class="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 my-auto py-12">
+      <div class="max-w-3xl">
+        <div class="flex items-center gap-4 mb-6 text-[11px] uppercase tracking-[0.26em] text-gold">
+          <span class="w-10 h-px bg-gold/60"></span>
+          <span data-i18n="hero_eyebrow">Photographic Archive • Issue 01</span>
+        </div>
+
+        <h1 class="font-display text-[clamp(4.2rem,13vw,10.5rem)] leading-[0.86] font-normal tracking-[-0.02em] text-ivory" data-i18n="hero_title">
+          MYTHOS
+        </h1>
+
+        <p class="font-display italic text-[clamp(1.5rem,3.4vw,2.75rem)] leading-[1.18] text-ivory/90 mt-4 max-w-xl" data-i18n="hero_subtitle">
+          The Encyclopedia of Gods &amp; Legends
+        </p>
+
+        <p class="text-sm sm:text-[15px] leading-relaxed text-silver max-w-lg mt-7" data-i18n="hero_desc">
+          A curated dark editorial publication documenting humanity’s sacred traditions, deities, mythical creatures, and timeless epics through authentic photography and classical art.
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center gap-5">
+          <a href="#featured" class="inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-ivory text-obsidian text-xs font-medium uppercase tracking-[0.2em] hover:bg-gold transition-colors">
+            <span data-i18n="hero_cta">Explore the Archive</span>
+            <svg class="w-3.5 h-3.5 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <button onclick="openSearch()" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-ivory/80 hover:text-gold transition-colors py-2 border-b hairline hover:border-gold" data-i18n="hero_cta_secondary">
+            Search the Index
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 pt-6 hairline-t flex flex-wrap items-center justify-between gap-4 text-[11px] uppercase tracking-[0.2em] text-silver">
+      <div class="flex items-center gap-6 sm:gap-10">
+        <span><strong class="text-ivory font-medium">06</strong> <span data-i18n="stat_trad">Traditions</span></span>
+        <span><strong class="text-ivory font-medium">08</strong> <span data-i18n="stat_gods">Deities</span></span>
+        <span><strong class="text-ivory font-medium">07</strong> <span data-i18n="stat_creatures">Creatures</span></span>
+        <span class="hidden sm:inline"><strong class="text-ivory font-medium">06</strong> <span data-i18n="stat_stories">Epics</span></span>
+      </div>
+      <a href="#featured" class="flex items-center gap-2 hover:text-gold transition-colors">
+        <span data-i18n="scroll_cue">Scroll</span>
+        <span class="inline-block animate-bounce">↓</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. FEATURED DOSSIER SPREAD (ASYMMETRIC 2-COLUMN)                      -->
+  <!-- ===================================================================== -->
+  <section id="featured" class="py-24 sm:py-32 hairline-t">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center reveal">
+        <div class="lg:col-span-7 group cursor-pointer" onclick="openDossier('greek')">
+          <div class="relative aspect-[16/11] w-full overflow-hidden rounded-sm bg-surface border hairline">
+            <img
+              src="https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&w=1400&q=85"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=1400&q=80';"
+              alt="The Parthenon on the Acropolis of Athens"
+              class="w-full h-full object-cover photo-img"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between text-[10px] uppercase tracking-[0.24em] text-ivory/80">
+              <span>PLATE 01 — ACROPOLIS, ATHENS</span>
+              <span class="text-gold">C. 447 BCE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col justify-center">
+          <span class="text-[11px] uppercase tracking-[0.26em] text-gold mb-5" data-i18n="featured_label">Featured Dossier • 01</span>
+          <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.04] text-ivory font-normal" data-i18n="featured_title">
+            Sacred Stones &amp; Living Myths
+          </h2>
+
+          <p class="text-[15px] text-silver leading-[1.85] mt-6" data-i18n="featured_body">
+            From the marble sanctuaries of Athens to the wind-carved reliefs of Persepolis, the shadowed fjords of the North, and the eternal sands of Egypt, ancient civilizations carved their cosmology directly into stone. Every surviving temple, statue, and inscription is a window into how humanity first explained the cosmos.
+          </p>
+
+          <div class="mt-8 grid grid-cols-2 gap-6 py-6 hairline-t hairline-b text-xs">
+            <div>
+              <div class="uppercase tracking-[0.2em] text-silver mb-1" data-i18n="meta_scope">Scope</div>
+              <div class="text-ivory font-medium" data-i18n="meta_scope_val">6 Ancient Traditions</div>
+            </div>
+            <div>
+              <div class="uppercase tracking-[0.2em] text-silver mb-1" data-i18n="meta_sources">Sources</div>
+              <div class="text-ivory font-medium" data-i18n="meta_sources_val">Epics, Reliefs &amp; Texts</div>
+            </div>
+          </div>
+
+          <div class="mt-8">
+            <button onclick="openDossier('greek')" class="inline-flex items-center gap-3 text-xs uppercase tracking-[0.22em] text-gold hover:text-ivory transition-colors group">
+              <span data-i18n="read_dossier">Read Full Dossier</span>
+              <span class="w-10 h-px bg-gold group-hover:w-14 transition-all"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. MYTHOLOGIES GRID (ASYMMETRIC EDITORIAL WITH REAL PHOTOS)           -->
+  <!-- ===================================================================== -->
+  <section id="mythologies" class="py-24 sm:py-32 hairline-t bg-surface/40">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.26em] text-gold block mb-3" data-i18n="sec_trad_kicker">01 — World Traditions</span>
+          <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-normal text-ivory leading-none" data-i18n="sec_trad_title">Mythologies</h2>
+        </div>
+
+        <div id="tradition-filters" class="flex flex-wrap gap-2 text-xs"></div>
+      </div>
+
+      <div id="mythologies-grid" class="grid grid-cols-1 md:grid-cols-12 gap-5 reveal"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. FEATURED GODS & GODDESSES (VERTICAL PORTRAIT PLATES)               -->
+  <!-- ===================================================================== -->
+  <section id="gods" class="py-24 sm:py-32 hairline-t">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.26em] text-gold block mb-3" data-i18n="sec_gods_kicker">02 — Sovereign Figures</span>
+          <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-normal text-ivory leading-none" data-i18n="sec_gods_title">Gods &amp; Goddesses</h2>
+        </div>
+        <p class="text-sm text-silver max-w-sm" data-i18n="sec_gods_desc">
+          Select any sculptural portrait plate to inspect domains, sacred symbols, lineage, and primary historical sources.
+        </p>
+      </div>
+
+      <div id="gods-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. MYTHICAL CREATURES HORIZONTAL GALLERY                              -->
+  <!-- ===================================================================== -->
+  <section id="creatures" class="py-24 sm:py-32 hairline-t bg-surface/35 overflow-hidden">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.26em] text-gold block mb-3" data-i18n="sec_creatures_kicker">03 — Bestiary Plates</span>
+          <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-normal text-ivory leading-none" data-i18n="sec_creatures_title">Mythical Creatures</h2>
+        </div>
+        <span class="text-[11px] uppercase tracking-[0.22em] text-silver" data-i18n="scroll_horiz">Scroll horizontally →</span>
+      </div>
+    </div>
+
+    <div id="creatures-strip" class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 flex gap-6 overflow-x-auto no-scrollbar pb-6 reveal"></div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. LEGENDARY STORIES & EPICS                                          -->
+  <!-- ===================================================================== -->
+  <section id="stories" class="py-24 sm:py-32 hairline-t">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 reveal">
+        <div class="lg:col-span-4">
+          <span class="text-[11px] uppercase tracking-[0.26em] text-gold block mb-3" data-i18n="sec_stories_kicker">04 — Foundational Epics</span>
+          <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-normal text-ivory leading-[1.04]" data-i18n="sec_stories_title">Legendary Stories</h2>
+          <p class="text-sm text-silver mt-5 leading-relaxed max-w-xs" data-i18n="sec_stories_desc">
+            Curated narrative dossiers tracing creation cycles, heroic tragedies, and cosmic renewals across ancient literary traditions.
+          </p>
+        </div>
+
+        <div id="stories-list" class="lg:col-span-8 hairline-t"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 8. INTERACTIVE DISCOVERY & CROSS-FILTER                               -->
+  <!-- ===================================================================== -->
+  <section id="discovery" class="py-24 sm:py-32 hairline-t bg-surface/50">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 reveal">
+        <div class="lg:col-span-4 space-y-8">
+          <div>
+            <span class="text-[11px] uppercase tracking-[0.26em] text-gold block mb-3" data-i18n="sec_disc_kicker">05 — Curated Index</span>
+            <h2 class="font-display text-4xl sm:text-5xl font-normal text-ivory leading-none" data-i18n="sec_disc_title">Discovery</h2>
+            <p class="text-sm text-silver mt-4 leading-relaxed" data-i18n="sec_disc_desc">
+              Filter every entry across world traditions and archival classifications in real time.
+            </p>
+          </div>
+
+          <div>
+            <div class="text-[11px] uppercase tracking-[0.2em] text-silver mb-3" data-i18n="filter_tradition">Tradition</div>
+            <div id="disc-trad-chips" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div>
+            <div class="text-[11px] uppercase tracking-[0.2em] text-silver mb-3" data-i18n="filter_type">Classification</div>
+            <div id="disc-type-chips" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <button onclick="resetDiscovery()" class="text-[11px] uppercase tracking-[0.2em] text-gold hover:text-ivory transition-colors" data-i18n="reset_filters">
+            Reset Filters
+          </button>
+        </div>
+
+        <div class="lg:col-span-8">
+          <div class="flex items-center justify-between pb-4 hairline-b mb-6 text-xs text-silver">
+            <span id="discovery-count">Showing 0 entries</span>
+            <span class="uppercase tracking-[0.2em]" data-i18n="click_dossier">Click to open dossier</span>
+          </div>
+          <div id="discovery-results" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 9. MINIMALIST EDITORIAL FOOTER                                        -->
+  <!-- ===================================================================== -->
+  <footer class="hairline-t bg-obsidian pt-20 pb-12">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 hairline-b">
+        <div class="md:col-span-5">
+          <div class="font-cinzel text-2xl tracking-[0.3em] text-ivory" data-i18n="brand">MYTHOS</div>
+          <p class="font-display italic text-xl text-ivory/80 mt-3 max-w-sm" data-i18n="footer_quote">
+            “Every myth preserves a civilization’s earliest attempt to name the unseen.”
+          </p>
+          <p class="text-xs text-silver leading-relaxed mt-6 max-w-md" data-i18n="footer_note">
+            Editorial Note: MYTHOS distinguishes primary historical sources (epics, reliefs, inscriptions) from later literary adaptations and regional variations.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-3 text-xs">
+          <div class="uppercase tracking-[0.22em] text-ivory mb-4" data-i18n="footer_index">Index</div>
+          <a href="#mythologies" class="block text-silver hover:text-gold transition-colors" data-i18n="nav_mythologies">Mythologies</a>
+          <a href="#gods" class="block text-silver hover:text-gold transition-colors" data-i18n="nav_gods">Gods</a>
+          <a href="#creatures" class="block text-silver hover:text-gold transition-colors" data-i18n="nav_creatures">Creatures</a>
+          <a href="#stories" class="block text-silver hover:text-gold transition-colors" data-i18n="nav_stories">Stories</a>
+        </div>
+
+        <div class="md:col-span-4 space-y-3 text-xs">
+          <div class="uppercase tracking-[0.22em] text-ivory mb-4" data-i18n="footer_pub">Publication</div>
+          <button onclick="openSearch()" class="block text-silver hover:text-gold transition-colors" data-i18n="footer_search">Global Search (⌘K)</button>
+          <button onclick="openFavorites()" class="block text-silver hover:text-gold transition-colors" data-i18n="footer_favs">Saved Reading List</button>
+          <button onclick="toggleLanguage()" class="block text-gold hover:text-ivory transition-colors" data-i18n="footer_lang">Switch Language (EN / FA)</button>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] uppercase tracking-[0.2em] text-silver">
+        <span>© 2026 MYTHOS Digital Publication</span>
+        <span>Photographic Edition • English &amp; Persian (RTL)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 10. SLIDE-OVER DOSSIER MODAL                                          -->
+  <!-- ===================================================================== -->
+  <div id="dossier-overlay" class="closed fixed inset-0 z-[70] bg-obsidian/88 backdrop-blur-md flex items-start justify-center overflow-y-auto p-0 sm:p-6 md:p-10" role="dialog" aria-modal="true">
+    <div id="dossier-panel" class="relative w-full max-w-5xl bg-surface border hairline sm:rounded-sm overflow-hidden shadow-2xl my-auto">
+      <div class="sticky top-0 z-20 flex items-center justify-between px-6 sm:px-8 h-16 bg-surface/95 backdrop-blur-md hairline-b">
+        <button onclick="closeDossier()" class="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-silver hover:text-ivory transition-colors">
+          <span class="rtl:rotate-180">←</span>
+          <span data-i18n="back_index">Back to Index</span>
+        </button>
+        <div class="flex items-center gap-3">
+          <button id="dossier-fav-btn" onclick="toggleDossierFavorite()" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full border hairline text-xs text-silver hover:text-ivory transition-colors">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <span id="dossier-fav-label">Save</span>
+          </button>
+          <button onclick="closeDossier()" class="w-8 h-8 rounded-full border hairline flex items-center justify-center text-silver hover:text-ivory" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div id="dossier-content"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 11. GLOBAL INSTANT SEARCH OVERLAY (Ctrl+K / Cmd+K)                    -->
+  <!-- ===================================================================== -->
+  <div id="search-overlay" class="hidden fixed inset-0 z-[80] bg-obsidian/88 backdrop-blur-lg flex items-start justify-center pt-16 sm:pt-24 px-4">
+    <div class="w-full max-w-2xl bg-surface border hairline rounded-sm overflow-hidden shadow-2xl">
+      <div class="flex items-center gap-4 px-5 py-4 hairline-b">
+        <svg class="w-5 h-5 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input id="search-input" type="text" placeholder="Search gods, creatures, mythologies, epics..." oninput="renderSearch(this.value)" class="w-full bg-transparent text-ivory placeholder-silver/60 focus:outline-none text-base" />
+        <button onclick="closeSearch()" class="text-[11px] uppercase tracking-widest text-silver border hairline rounded px-2 py-1">ESC</button>
+      </div>
+      <div id="search-results" class="max-h-[58vh] overflow-y-auto p-3 space-y-1"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 12. FAVORITES DRAWER                                                  -->
+  <!-- ===================================================================== -->
+  <aside id="fav-drawer" class="closed fixed top-0 right-0 bottom-0 z-[75] w-full max-w-md bg-surface hairline-l shadow-2xl flex flex-col">
+    <div class="px-6 h-20 hairline-b flex items-center justify-between">
+      <div>
+        <div class="text-[11px] uppercase tracking-[0.22em] text-gold" data-i18n="fav_kicker">Saved Reading List</div>
+        <div class="font-display text-2xl text-ivory" data-i18n="fav_title">Favorites</div>
+      </div>
+      <button onclick="closeFavorites()" class="p-2 text-silver hover:text-ivory text-lg">✕</button>
+    </div>
+    <div id="fav-list" class="flex-1 overflow-y-auto p-6 space-y-3"></div>
+  </aside>
+
+  <script>
+    // Reliable monochrome ancient marble backup photo if any image fails to load
+    const FALLBACK_IMG = 'https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=1200&q=80';
+
+    // =========================================================================
+    // 1. BILINGUAL UI STRINGS (EN / FA)
+    // =========================================================================
+    const I18N = {
+      en: {
+        brand: 'MYTHOS',
+        nav_mythologies: 'Mythologies',
+        nav_gods: 'Gods',
+        nav_creatures: 'Creatures',
+        nav_stories: 'Stories',
+        nav_discovery: 'Discovery',
+        search_label: 'Search',
+        hero_eyebrow: 'Photographic Archive • Issue 01',
+        hero_title: 'MYTHOS',
+        hero_subtitle: 'The Encyclopedia of Gods & Legends',
+        hero_desc: 'A curated dark editorial publication documenting humanity’s sacred traditions, deities, mythical creatures, and timeless epics through authentic photography and classical art.',
+        hero_cta: 'Explore the Archive',
+        hero_cta_secondary: 'Search the Index',
+        stat_trad: 'Traditions',
+        stat_gods: 'Deities',
+        stat_creatures: 'Creatures',
+        stat_stories: 'Epics',
+        scroll_cue: 'Scroll',
+        featured_label: 'Featured Dossier • 01',
+        featured_title: 'Sacred Stones & Living Myths',
+        featured_body: 'From the marble sanctuaries of Athens to the wind-carved reliefs of Persepolis, the shadowed fjords of the North, and the eternal sands of Egypt, ancient civilizations carved their cosmology directly into stone. Every surviving temple, statue, and inscription is a window into how humanity first explained the cosmos.',
+        meta_scope: 'Scope',
+        meta_scope_val: '6 Ancient Traditions',
+        meta_sources: 'Sources',
+        meta_sources_val: 'Epics, Reliefs & Texts',
+        read_dossier: 'Read Full Dossier',
+        sec_trad_kicker: '01 — World Traditions',
+        sec_trad_title: 'Mythologies',
+        sec_gods_kicker: '02 — Sovereign Figures',
+        sec_gods_title: 'Gods & Goddesses',
+        sec_gods_desc: 'Select any sculptural portrait plate to inspect domains, sacred symbols, lineage, and primary historical sources.',
+        sec_creatures_kicker: '03 — Bestiary Plates',
+        sec_creatures_title: 'Mythical Creatures',
+        scroll_horiz: 'Scroll horizontally →',
+        sec_stories_kicker: '04 — Foundational Epics',
+        sec_stories_title: 'Legendary Stories',
+        sec_stories_desc: 'Curated narrative dossiers tracing creation cycles, heroic tragedies, and cosmic renewals across ancient literary traditions.',
+        sec_disc_kicker: '05 — Curated Index',
+        sec_disc_title: 'Discovery',
+        sec_disc_desc: 'Filter every entry across world traditions and archival classifications in real time.',
+        filter_tradition: 'Tradition',
+        filter_type: 'Classification',
+        reset_filters: 'Reset Filters',
+        click_dossier: 'Click to open dossier',
+        footer_quote: '“Every myth preserves a civilization’s earliest attempt to name the unseen.”',
+        footer_note: 'Editorial Note: MYTHOS distinguishes primary historical sources (epics, reliefs, inscriptions) from later literary adaptations and regional variations.',
+        footer_index: 'Index',
+        footer_pub: 'Publication',
+        footer_search: 'Global Search (⌘K)',
+        footer_favs: 'Saved Reading List',
+        footer_lang: 'Switch Language (EN / FA)',
+        back_index: 'Back to Index',
+        fav_kicker: 'Saved Reading List',
+        fav_title: 'Favorites',
+        save: 'Save',
+        saved: 'Saved',
+        search_placeholder: 'Search gods, creatures, mythologies, epics...'
+      },
+      fa: {
+        brand: 'میتوس',
+        nav_mythologies: 'اساطیر جهان',
+        nav_gods: 'خدایان',
+        nav_creatures: 'موجودات افسانه‌ای',
+        nav_stories: 'حماسه‌ها',
+        nav_discovery: 'کاوش',
+        search_label: 'جستجو',
+        hero_eyebrow: 'آرشیو تصویری • شماره اول',
+        hero_title: 'میتوس',
+        hero_subtitle: 'دانشنامه خدایان و افسانه‌های جهان',
+        hero_desc: 'نشریه تحریریه‌ای مصور که سنت‌های کهن، ایزدان، موجودات افسانه‌ای و حماسه‌های جاودان بشر را از دریچه عکاسی مستند و آثار کلاسیک روایت می‌کند.',
+        hero_cta: 'ورود به آرشیو',
+        hero_cta_secondary: 'جستجو در نمایه',
+        stat_trad: 'تمدن کهن',
+        stat_gods: 'ایزد',
+        stat_creatures: 'موجود افسانه‌ای',
+        stat_stories: 'حماسه',
+        scroll_cue: 'پیمایش',
+        featured_label: 'پرونده ویژه • ۰۱',
+        featured_title: 'سنگ‌های مقدس و اسطوره‌های زنده',
+        featured_body: 'از معابد مرمرین آتن تا نقش‌برجسته‌های تخت‌جمشید، آبدره‌های مه‌آلود شمال و شن‌های جاودان مصر، تمدن‌های باستان جهان‌بینی خود را بر دل سنگ حک کردند. هر ستون، تندیس و کتیبه بازمانده، دریچه‌ای است به نخستین تلاش بشر برای شناخت کیهان.',
+        meta_scope: 'گستره',
+        meta_scope_val: '۶ سنت کهن جهان',
+        meta_sources: 'منابع',
+        meta_sources_val: 'حماسه‌ها، کتیبه‌ها و متون',
+        read_dossier: 'مطالعه پرونده کامل',
+        sec_trad_kicker: '۰۱ — سنت‌های جهان',
+        sec_trad_title: 'اساطیر',
+        sec_gods_kicker: '۰۲ — چهره‌های قدسی',
+        sec_gods_title: 'خدایان و الهه‌ها',
+        sec_gods_desc: 'برای مشاهده قلمروها، نمادهای مقدس، پیوندهای خویشاوندی و منابع تاریخی هر ایزد را انتخاب کنید.',
+        sec_creatures_kicker: '۰۳ — لوح‌های جانورنامه',
+        sec_creatures_title: 'موجودات افسانه‌ای',
+        scroll_horiz: '← ورق بزنید',
+        sec_stories_kicker: '۰۴ — حماسه‌های بنیادین',
+        sec_stories_title: 'داستان‌های ماندگار',
+        sec_stories_desc: 'پرونده‌های روایی برگزیده از آفرینش جهان، تراژدی‌های پهلوانی و نوزایش کیهانی در ادبیات کهن.',
+        sec_disc_kicker: '۰۵ — نمایه تحلیلی',
+        sec_disc_title: 'کاوش هوشمند',
+        sec_disc_desc: 'تمام مدخل‌ها را بر اساس سنت اساطیری و دسته‌بندی به صورت آنی پالایش کنید.',
+        filter_tradition: 'سنت اساطیری',
+        filter_type: 'دسته‌بندی',
+        reset_filters: 'پاک کردن فیلترها',
+        click_dossier: 'برای مطالعه کلیک کنید',
+        footer_quote: '«هر اسطوره نخستین تلاش یک تمدن برای نام‌گذاری نادیدنی‌هاست.»',
+        footer_note: 'یادداشت تحریریه: میتوس میان منابع تاریخی اصیل (حماسه‌ها، کتیبه‌ها و آثار باستان‌شناسی) و روایت‌های ادبی متأخر تمایز قائل می‌شود.',
+        footer_index: 'فهرست',
+        footer_pub: 'نشریه',
+        footer_search: 'جستجوی سراسری (⌘K)',
+        footer_favs: 'فهرست مطالعه ذخیره‌شده',
+        footer_lang: 'تغییر زبان (EN / FA)',
+        back_index: 'بازگشت به نمایه',
+        fav_kicker: 'فهرست مطالعه',
+        fav_title: 'علاقه‌مندی‌ها',
+        save: 'ذخیره',
+        saved: 'ذخیره شد',
+        search_placeholder: 'جستجوی خدایان، موجودات، اساطیر و حماسه‌ها...'
+      }
+    };
+
+    // =========================================================================
+    // 2. COMPLETE PHOTOGRAPHIC DATASET (REAL HIGH-RES UNSPLASH & WIKIMEDIA URLS)
+    // =========================================================================
+    const ENTRIES = [
+      // --- MYTHOLOGIES (6) ---
+      {
+        id: 'greek', type: 'Mythology', tradition: 'Greek',
+        title: 'Greek Mythology', titleFa: 'اساطیر یونان',
+        native: 'Ἑλληνικὴ μυθολογία', origin: 'Aegean Basin', originFa: 'حوزه دریای اژه',
+        period: 'c. 800 – 146 BCE',
+        img: 'https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&w=1200&q=80',
+        span: 'md:col-span-7',
+        summary: 'Olympic sovereignty, tragic hubris, and the philosophical tension between fate and human reason.',
+        summaryFa: 'فرمانروایی ایزدان المپ، غرور تراژیک و کشاکش همیشگی سرنوشت و خرد انسانی.',
+        primarySource: 'Homer (Iliad, Odyssey); Hesiod (Theogony).',
+        variations: 'Cults varied across city-states before Roman syncretism merged many Hellenic deities.',
+        symbols: 'Thunderbolt, Olive Branch, Laurel, Aegis',
+        body: 'Emerging from Bronze Age Mycenaean traditions and crystallized in the archaic epics of Homer and Hesiod, Greek mythology articulates a cosmos governed by anthropomorphic deities who embody natural forces, civic order, and human vulnerability alike.',
+        bodyFa: 'اساطیر یونان که ریشه در سنت‌های عصر برنز دارند و در آثار هومر و هزیود تدوین شده‌اند، جهانی را ترسیم می‌کنند که ایزدان آن در کنار قدرت‌های طبیعی، ویژگی‌ها و عواطف انسانی را نیز بازتاب می‌دهند.',
+        related: ['zeus', 'athena', 'poseidon', 'medusa', 'minotaur', 'titanomachy']
+      },
+      {
+        id: 'norse', type: 'Mythology', tradition: 'Norse',
+        title: 'Norse Mythology', titleFa: 'اساطیر نورس',
+        native: 'Norræn goðafræði', origin: 'Scandinavia & Iceland', originFa: 'اسکاندیناوی و ایسلند',
+        period: 'c. 800 – 1300 CE',
+        img: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=1200&q=80',
+        span: 'md:col-span-5',
+        summary: 'The Nine Worlds bound by Yggdrasil beneath the shadow of inevitable cosmic renewal at Ragnarök.',
+        summaryFa: 'نُه جهان متصل به درخت یگدراسیل در سایه دگرگونی و نوزایش کیهانی رگناروک.',
+        primarySource: 'Poetic Edda; Snorri Sturluson’s Prose Edda (c. 1220 CE).',
+        variations: 'Transcribed after Christianization in Iceland; scholars distinguish older verse from later prose framing.',
+        symbols: 'Yggdrasil, Valknut, Runes, Mjölnir',
+        body: 'Rooted in a stark, resilient worldview, Norse myth depicts gods (Æsir and Vanir) who are mortal and bound by fate. Even the Allfather seeks wisdom to confront the coming twilight of the gods.',
+        bodyFa: 'جهان‌بینی نورس بر استقامت در برابر سرنوشت استوار است. ایزدان این سنت جاودان نیستند و حتی اودین برای رویارویی با فرجام جهان به جستجوی خرد برمی‌خیزد.',
+        related: ['odin', 'fenrir', 'ragnarok']
+      },
+      {
+        id: 'egyptian', type: 'Mythology', tradition: 'Egyptian',
+        title: 'Egyptian Mythology', titleFa: 'اساطیر مصر',
+        native: 'Kemet (𓆎𓅓𓏏𓊖)', origin: 'Nile Valley', originFa: 'دره نیل',
+        period: 'c. 3000 – 30 BCE',
+        img: 'https://images.unsplash.com/photo-1539768942893-daf53e448371?auto=format&fit=crop&w=1200&q=80',
+        span: 'md:col-span-4',
+        summary: 'Eternal balance (Ma’at) sustained across the solar barque of day and the perilous Duat of night.',
+        summaryFa: 'توازن جاودان (ماعت) در میان قایق خورشیدی روز و جهان زیرین دوعات.',
+        primarySource: 'Pyramid Texts, Coffin Texts, Book of the Dead.',
+        variations: 'Three millennia of shifting dynasties elevated different creator deities across Egypt.',
+        symbols: 'Ankh, Eye of Horus, Scales of Ma’at',
+        body: 'Egyptian cosmology centered on the perpetual rhythm of the Nile inundation and solar rebirth. Sacred kingship mediated between cosmic harmony (Ma’at) and primordial chaos (Isfet).',
+        bodyFa: 'کیهان‌شناسی مصر بر چرخه همیشگی طغیان نیل و تولد دوباره خورشید استوار بود؛ پادشاهی مقدس نیز ضامن حفظ توازن میان نظم کیهانی و آشوب به شمار می‌رفت.',
+        related: ['anubis', 'isis', 'sphinx', 'isis-osiris']
+      },
+      {
+        id: 'persian', type: 'Mythology', tradition: 'Persian',
+        title: 'Persian Mythology', titleFa: 'اساطیر ایران',
+        native: 'اساطیر ایران', origin: 'Iranian Plateau', originFa: 'فلات ایران',
+        period: 'c. 1500 BCE – 1010 CE',
+        img: 'https://images.unsplash.com/photo-1565008576549-57569a49371d?auto=format&fit=crop&w=1200&q=80',
+        span: 'md:col-span-4',
+        summary: 'Cosmic dualism, sacred mountains, and heroic chivalry immortalized in the Shahnameh.',
+        summaryFa: 'دوگانگی کیهانی راستی و دروغ و جوانمردی پهلوانی جاودان‌شده در شاهنامه.',
+        primarySource: 'Avesta; Bundahishn; Ferdowsi’s Shahnameh (1010 CE).',
+        variations: 'Blends ancient Indo-Iranian strata with Zoroastrian theology and Islamic-era epic poetry.',
+        symbols: 'Simurgh Feather, Sacred Fire, Faravahar',
+        body: 'Preserved through both Zoroastrian liturgy and Ferdowsi’s monumental epic, Iranian mythology frames human history as an ethical struggle between Asha (truth) and Druj (deceit).',
+        bodyFa: 'اساطیر ایران که در اوستا و شاهنامه فردوسی حفظ شده‌اند، تاریخ جهان را نبردی اخلاقی میان اشه (راستی) و دروج (ناراستی) تصویر می‌کنند.',
+        related: ['ahura-mazda', 'simurgh', 'rostam-sohrab']
+      },
+      {
+        id: 'japanese', type: 'Mythology', tradition: 'Japanese',
+        title: 'Japanese Mythology', titleFa: 'اساطیر ژاپن',
+        native: '日本神話', origin: 'Japanese Archipelago', originFa: 'مجمع‌الجزایر ژاپن',
+        period: 'c. 712 CE onward',
+        img: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&q=80',
+        span: 'md:col-span-4',
+        summary: 'Living Shinto reverence for kami inhabiting radiant suns, sacred forests, rivers, and storms.',
+        summaryFa: 'تکریم زنده کامی‌ها در آیین شینتو، از خورشید تابان تا جنگل‌ها و رودهای مقدس.',
+        primarySource: 'Kojiki (712 CE); Nihon Shoki (720 CE).',
+        variations: 'Unlike extinct ancient pantheons, Shinto remains a living spiritual tradition in Japan.',
+        symbols: 'Torii Gate, Sacred Mirror, Magatama',
+        body: 'Compiled in the eighth century to record the descent of the heavenly kami, Japanese mythology weaves creation, purification, and poetic intimacy with the natural landscape.',
+        bodyFa: 'اساطیر ژاپن که در کوجیکی و نیهون شوکی گردآوری شده‌اند، آفرینش، پاکی و پیوند شاعرانه انسان با طبیعت را روایت می‌کنند.',
+        related: ['amaterasu', 'dragon', 'amaterasu-story']
+      },
+      {
+        id: 'mesopotamian', type: 'Mythology', tradition: 'Mesopotamian',
+        title: 'Mesopotamian', titleFa: 'اساطیر بین‌النهرین',
+        native: 'Sumer & Akkad', origin: 'Tigris & Euphrates', originFa: 'دجله و فرات',
+        period: 'c. 2900 – 539 BCE',
+        img: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=80',
+        span: 'md:col-span-12',
+        summary: 'Humanity’s earliest written epics, confronting the great flood, friendship, and the search for immortality.',
+        summaryFa: 'کهن‌ترین حماسه‌های مکتوب بشر درباره طوفان بزرگ، دوستی و جستجوی جاودانگی.',
+        primarySource: 'Enuma Elish; Epic of Gilgamesh (Twelve Tablets).',
+        variations: 'Sumerian, Akkadian, Babylonian, and Assyrian layers adapted shared divine archetypes.',
+        symbols: 'Star of Inanna, Cedar Tree, Winged Bull',
+        body: 'Carved onto clay tablets in cuneiform, Mesopotamian literature birthed civilization’s oldest surviving mythic narratives, including the cosmic flood and Gilgamesh’s poignant quest.',
+        bodyFa: 'ادبیات بین‌النهرین که بر لوح‌های گلی میخی نگاشته شده، کهن‌ترین داستان‌های اساطیری بشر از جمله افسانه طوفان و سفر گیلگمش را در خود حفظ کرده است.',
+        related: ['gilgamesh', 'dragon']
+      },
+
+      // --- FEATURED GODS & GODDESSES (8) ---
+      {
+        id: 'zeus', type: 'Deity', tradition: 'Greek',
+        title: 'Zeus', titleFa: 'زئوس', native: 'Ζεύς', origin: 'Greek', originFa: 'یونانی', period: 'Archaic–Classical',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Zeus_Otricoli_Pio-Clementino_Inv257.jpg/800px-Zeus_Otricoli_Pio-Clementino_Inv257.jpg',
+        summary: 'King of the Olympians, arbiter of cosmic oaths, lightning, and sacred hospitality.',
+        summaryFa: 'پادشاه ایزدان المپ، نگهبان سوگندها، آذرخش و آیین مهمان‌نوازی مقدس.',
+        primarySource: 'Hesiod’s Theogony; Homer’s Iliad.', variations: 'Identified with Roman Jupiter.',
+        symbols: 'Thunderbolt, Eagle, Oak Tree',
+        body: 'After overthrowing Cronus and the Titans, Zeus divided the cosmos with Poseidon and Hades. As sovereign of the sky, he upheld justice, oaths, and the protection of strangers.',
+        bodyFa: 'زئوس پس از پیروزی بر کرونوس و تایتان‌ها، فرمانروایی آسمان را بر عهده گرفت و ضامن عدالت و نظم کیهانی شد.',
+        related: ['greek', 'athena', 'poseidon', 'titanomachy']
+      },
+      {
+        id: 'athena', type: 'Deity', tradition: 'Greek',
+        title: 'Athena', titleFa: 'آتنا', native: 'Ἀθηνᾶ', origin: 'Greek', originFa: 'یونانی', period: 'Archaic–Classical',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Mattei_Athena_Louvre_Ma530_n2.jpg/800px-Mattei_Athena_Louvre_Ma530_n2.jpg',
+        summary: 'Goddess of strategic wisdom, civic law, and craft, born fully armed from Zeus.',
+        summaryFa: 'الهه خرد راهبردی، قانون مدنی و هنرهای دستی که سلاح‌به‌دست از سر زئوس زاده شد.',
+        primarySource: 'Homeric Hymn 28; Apollodorus.', variations: 'Equated with Roman Minerva.',
+        symbols: 'Owl, Olive Tree, Spear, Aegis',
+        body: 'Athena embodies disciplined intelligence, tactical mastery, and the arts that sustain civilization—weaving, pottery, and jurisprudence.',
+        bodyFa: 'آتنا نماد هوش منضبط، تاکتیک هوشمندانه و صنایعی است که پایه‌های تمدن و شهرنشینی را استوار نگه می‌دارند.',
+        related: ['greek', 'zeus', 'medusa']
+      },
+      {
+        id: 'odin', type: 'Deity', tradition: 'Norse',
+        title: 'Odin', titleFa: 'اودین', native: 'Óðinn', origin: 'Norse', originFa: 'نورس', period: 'Viking Age',
+        img: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80',
+        summary: 'The Allfather who sacrificed an eye and hung upon Yggdrasil to seize the runes.',
+        summaryFa: 'پدر همگان که چشمی فدا کرد و بر یگدراسیل آویخت تا راز رون‌ها را بیاموزد.',
+        primarySource: 'Hávamál (Poetic Edda); Prose Edda.', variations: 'Cognate with Anglo-Saxon Wōden.',
+        symbols: 'Valknut, Ravens, Gungnir Spear',
+        body: 'Relentless seeker of esoteric knowledge, Odin travels the Nine Worlds in disguise, gathering fallen warriors in Valhalla to prepare for Ragnarök.',
+        bodyFa: 'اودین، جستجوگر خستگی‌ناپذیر دانش نهان، در نُه جهان می‌گردد و جنگجویان دلاور را در والهالا برای نبرد نهایی گرد می‌آورد.',
+        related: ['norse', 'fenrir', 'ragnarok']
+      },
+      {
+        id: 'anubis', type: 'Deity', tradition: 'Egyptian',
+        title: 'Anubis', titleFa: 'آنوبیس', native: 'Inpu (𓇋𓈖𓊪𓅱 jackal)', origin: 'Egyptian', originFa: 'مصری', period: 'Old–New Kingdom',
+        img: 'https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=900&q=80',
+        summary: 'Jackal-headed guardian of embalming who guides souls to the Scales of Ma’at.',
+        summaryFa: 'ایزد شغال‌سر مومیایی‌گری و راهنمای روان‌ها به سوی ترازوی عدالت ماعت.',
+        primarySource: 'Pyramid Texts; Book of the Dead.', variations: 'Early lord of the underworld before Osiris rose to prominence.',
+        symbols: 'Scales, Ankh, Flail',
+        body: 'Anubis oversaw the sacred rites of preservation and escorted the departed through the Duat to face judgment before the feather of truth.',
+        bodyFa: 'آنوبیس نگهبان آیین‌های مومیایی‌گری بود و درگذشتگان را برای داوری در تالار دو حقیقت همراهی می‌کرد.',
+        related: ['egyptian', 'isis', 'isis-osiris']
+      },
+      {
+        id: 'ahura-mazda', type: 'Deity', tradition: 'Persian',
+        title: 'Ahura Mazda / Mithra', titleFa: 'اهورامزدا و مهر', native: 'اهورامزدا', origin: 'Persian', originFa: 'ایرانی', period: 'Avestan–Achaemenid',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Persepolis_Faravahar.jpg/800px-Persepolis_Faravahar.jpg',
+        summary: 'Lord of Wisdom and the covenant of radiant solar light upholding cosmic order (Asha).',
+        summaryFa: 'سرور خرد و پیمان نور خورشید، نگاهبان نظم و راستی کیهانی (اشه).',
+        primarySource: 'Avesta; Behistun Inscription.', variations: 'Central to Zoroastrian theology and ancient Iranian royal ideology.',
+        symbols: 'Faravahar, Sacred Fire, Solar Halo',
+        body: 'In ancient Iranian tradition, Ahura Mazda is the supreme uncreated source of wisdom and light, while Mithra guards sacred covenants, truth, and the rising dawn.',
+        bodyFa: 'در سنت کهن ایران، اهورامزدا سرچشمه خرد و روشنایی است و مهر (میترا) نگهبان پیمان‌ها، راستی و سپیده‌دم به شمار می‌رود.',
+        related: ['persian', 'simurgh', 'rostam-sohrab']
+      },
+      {
+        id: 'amaterasu', type: 'Deity', tradition: 'Japanese',
+        title: 'Amaterasu', titleFa: 'آماتراسو', native: '天照大御神', origin: 'Japanese', originFa: 'ژاپنی', period: 'Kojiki (712 CE)',
+        img: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=900&q=80',
+        summary: 'Radiant sun goddess of the High Celestial Plain revered in living Shinto tradition.',
+        summaryFa: 'الهه تابان خورشید و فرمانروای دشت آسمانی بالا در آیین زنده شینتو.',
+        primarySource: 'Kojiki (712 CE); Nihon Shoki (720 CE).', variations: 'Venerated today at Ise Grand Shrine.',
+        symbols: 'Yata no Kagami (Sacred Mirror), Sun Disc',
+        body: 'Born from the left eye of Izanagi during purification rites, Amaterasu illuminates heaven and earth and stands at the heart of Shinto cosmology.',
+        bodyFa: 'آماتراسو که در آیین پالایش ایزاناگی پدید آمد، روشن‌بخش آسمان و زمین است و جایگاهی بنیادین در فرهنگ شینتو دارد.',
+        related: ['japanese', 'amaterasu-story']
+      },
+      {
+        id: 'poseidon', type: 'Deity', tradition: 'Greek',
+        title: 'Poseidon', titleFa: 'پوسایدون', native: 'Ποσειδῶν', origin: 'Greek', originFa: 'یونانی', period: 'Archaic–Classical',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Neptune_Fontana_di_Trevi_Rome.jpg/800px-Neptune_Fontana_di_Trevi_Rome.jpg',
+        summary: 'Earth-shaker and sovereign of the oceans, storms, and horses.',
+        summaryFa: 'لرزاننده زمین و فرمانروای اقیانوس‌ها، توفان‌ها و اسب‌ها.',
+        primarySource: 'Homer’s Odyssey; Homeric Hymn 22.', variations: 'Equated with Roman Neptune.',
+        symbols: 'Trident, Dolphin, Horse',
+        body: 'Wielding a three-pronged trident capable of shattering cliffs and conjuring tempests, Poseidon ruled the unpredictable expanse of the Mediterranean.',
+        bodyFa: 'پوسایدون با نیزه سه‌شاخ خود توانایی آفریدن توفان‌های دریایی و زمین‌لرزه را داشت و بر پهنه دریاها حکم می‌راند.',
+        related: ['greek', 'zeus', 'minotaur']
+      },
+      {
+        id: 'isis', type: 'Deity', tradition: 'Egyptian',
+        title: 'Isis', titleFa: 'ایزیس', native: 'Aset (𓊨𓏏 throne)', origin: 'Egyptian', originFa: 'مصری', period: 'Old Kingdom–Roman',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Isis_nursing_Horus_MET_DT11675.jpg/800px-Isis_nursing_Horus_MET_DT11675.jpg',
+        summary: 'Mistress of magic and devotion who restored Osiris and shielded Horus.',
+        summaryFa: 'بانوی جادو و وفاداری که اوزیریس را بازآفرید و هوروس را پناه داد.',
+        primarySource: 'Pyramid Texts; Plutarch.', variations: 'Worshipped across the Greco-Roman Mediterranean.',
+        symbols: 'Tyet (Knot of Isis), Sun Throne, Wings',
+        body: 'Celebrated for wisdom and boundless devotion, Isis crossed the ancient world gathering Osiris and safeguarding cosmic renewal.',
+        bodyFa: 'ایزیس به خاطر خرد، نیروی درمانگری و وفاداری بی‌مرزش در سراسر جهان باستان و حتی مدیترانه ستوده می‌شد.',
+        related: ['egyptian', 'anubis', 'isis-osiris']
+      },
+
+      // --- MYTHICAL CREATURES (7) ---
+      {
+        id: 'simurgh', type: 'Creature', tradition: 'Persian',
+        title: 'Simurgh', titleFa: 'سیمرغ', native: 'سیمرغ', origin: 'Persian', originFa: 'ایرانی', period: 'Avestan–Epic',
+        img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80',
+        summary: 'Immense benevolent bird of healing and cosmic memory who sheltered Zal on Mount Alborz.',
+        summaryFa: 'پرنده شکوهمند و شفابخش خرد که زال را بر فراز البرز پرورش داد.',
+        primarySource: 'Avesta (Saēna); Shahnameh.', variations: 'Transformed into a mystical symbol by Attar.',
+        symbols: 'Golden Feather, Mount Alborz',
+        body: 'So ancient that it has witnessed the renewal of the world three times, the Simurgh embodies protective wisdom throughout Iranian literature.',
+        bodyFa: 'سیمرغ که شاهد سه دوره نوزایش جهان بوده، نماد خرد، درمانگری و پشتیبانی در ادب و اساطیر ایران است.',
+        related: ['persian', 'rostam-sohrab']
+      },
+      {
+        id: 'phoenix', type: 'Creature', tradition: 'Greek',
+        title: 'Phoenix', titleFa: 'ققنوس', native: 'Φοῖνιξ', origin: 'Greek / Egyptian', originFa: 'یونانی / مصری', period: 'Classical Antiquity',
+        img: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1000&q=80',
+        summary: 'Immortal bird reborn from its own luminous ashes at the turn of each great cycle.',
+        summaryFa: 'پرنده جاودانی که در پایان هر چرخه از خاکستر فروزان خویش دوباره زاده می‌شود.',
+        primarySource: 'Herodotus; Ovid’s Metamorphoses.', variations: 'Parallels the Egyptian Bennu bird.',
+        symbols: 'Flame, Ashes, Solar Cycle',
+        body: 'Symbolizing eternal renewal, the Phoenix builds a nest of cinnamon and myrrh, ignites in golden fire, and emerges renewed.',
+        bodyFa: 'ققنوس نماد نوزایش جاودانه است که بر آشیانه‌ای از گیاهان معطر در آتش می‌سوزد و جوان‌تر بازمی‌گردد.',
+        related: ['greek', 'egyptian']
+      },
+      {
+        id: 'dragon', type: 'Creature', tradition: 'Japanese',
+        title: 'Eastern Dragon', titleFa: 'اژدهای کهن', native: '龍 (Ryū)', origin: 'East Asia & Mesopotamia', originFa: 'شرق آسیا', period: 'Ancient–Modern',
+        img: 'https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?auto=format&fit=crop&w=1000&q=80',
+        summary: 'Serpentine sovereign of clouds, rainfall, rivers, and primordial wisdom.',
+        summaryFa: 'فرمانروای ابرها، باران، رودها و خرد باستانی در سنت‌های شرق آسیا.',
+        primarySource: 'Classic of Mountains and Seas; Kojiki.', variations: 'Benevolent rain-bringer in Asia vs. chaos-beast in Europe.',
+        symbols: 'Pearl, Cloud, Waterfall',
+        body: 'Unlike Western fire-breathing monsters, East Asian dragons command water, imperial dignity, and celestial harmony.',
+        bodyFa: 'برخلاف اژدهایان مهاجم اروپایی، اژدهایان شرق آسیا نماد بخشندگی باران، آب و شکوه آسمانی هستند.',
+        related: ['japanese', 'mesopotamian']
+      },
+      {
+        id: 'minotaur', type: 'Creature', tradition: 'Greek',
+        title: 'Minotaur', titleFa: 'مینوتور', native: 'Μινώταυρος', origin: 'Cretan / Greek', originFa: 'کرتی / یونانی', period: 'Classical Antiquity',
+        img: 'https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=1000&q=80',
+        summary: 'The bull-headed creature confined within Daedalus’s inescapable Labyrinth beneath Knossos.',
+        summaryFa: 'موجود گاوسری که در هزارتوی بی‌بازگشت دایدالوس زیر کاخ کنوسوس زندانی بود.',
+        primarySource: 'Apollodorus; Plutarch’s Life of Theseus.', variations: 'Connected to Bronze Age Minoan bull-leaping imagery.',
+        symbols: 'Labyrinth, Double Axe',
+        body: 'Born from a broken oath to Poseidon, the Minotaur stood at the heart of the Cretan maze until Theseus followed Ariadne’s thread.',
+        bodyFa: 'مینوتور در قلب هزارتوی کرت می‌زیست تا آنکه تسئوس با کمک نخ آریادنه او را شکست داد.',
+        related: ['greek', 'poseidon']
+      },
+      {
+        id: 'sphinx', type: 'Creature', tradition: 'Egyptian',
+        title: 'The Sphinx', titleFa: 'ابوالهول', native: 'Shesep-ankh', origin: 'Egyptian / Greek', originFa: 'مصری / یونانی', period: 'c. 2558 BCE onward',
+        img: 'https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1000&q=80',
+        summary: 'Lion-bodied, human-headed guardian of sacred thresholds, solar kingship, and riddles.',
+        summaryFa: 'نگهبان شیروَش و انسان‌چهره آستانه‌های مقدس، شکوه خورشیدی و معماها.',
+        primarySource: 'Great Sphinx of Giza; Sophocles.', variations: 'Egyptian guardian vs. Greek riddling figure of Thebes.',
+        symbols: 'Lion Body, Nemes Crown, Riddle',
+        body: 'Carved directly from Giza’s limestone plateau, the Great Sphinx stands in eternal silence facing the rising sun.',
+        bodyFa: 'ابوالهول بزرگ جیزه که از دل سنگ‌آهک تراشیده شده، نگهبان ابدی افق خورشید و اسرار کهن است.',
+        related: ['egyptian', 'anubis']
+      },
+      {
+        id: 'fenrir', type: 'Creature', tradition: 'Norse',
+        title: 'Fenrir', titleFa: 'فنریر', native: 'Fenrir', origin: 'Norse', originFa: 'نورس', period: 'Viking Age',
+        img: 'https://images.unsplash.com/photo-1474511320723-9a56873867b3?auto=format&fit=crop&w=1000&q=80',
+        summary: 'Monstrous wolf bound by the impossible silk ribbon Gleipnir until the twilight of Ragnarök.',
+        summaryFa: 'گرگ عظیم‌الجثه‌ای که با بند جادویی گلیپنیر تا فرارسیدن رگناروک در بند شد.',
+        primarySource: 'Poetic Edda (Völuspá); Gylfaginning.', variations: 'Modern art often frames Fenrir sympathetically.',
+        symbols: 'Gleipnir Ribbon, Twilight Jaws',
+        body: 'Fearing prophecy that the wolf would devour the sun and Odin himself, the gods deceived Fenrir into binding—costing Týr his right hand.',
+        bodyFa: 'ایزدان از سر بیمِ پیشگویی، فنریر را با فریب در بند کشیدند؛ بندی که در پایان زمان گسسته خواهد شد.',
+        related: ['norse', 'odin', 'ragnarok']
+      },
+      {
+        id: 'medusa', type: 'Creature', tradition: 'Greek',
+        title: 'Medusa', titleFa: 'مدوسا', native: 'Μέδουσα', origin: 'Greek', originFa: 'یونانی', period: 'Archaic–Roman',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Medusa_Rondanini_Glyptothek_Munich_252_cropped.jpg/800px-Medusa_Rondanini_Glyptothek_Munich_252_cropped.jpg',
+        summary: 'The mortal Gorgon whose gaze turned onlookers to stone, later emblazoned upon Athena’s shield.',
+        summaryFa: 'گورگون فانی که نگاهش سنگ‌کننده بود و نقش چهره‌اش بر سپر آتنا نشست.',
+        primarySource: 'Hesiod’s Theogony; Ovid’s Metamorphoses.', variations: 'Hesiod describes her born monstrous; Ovid introduces a tragic curse.',
+        symbols: 'Serpent Hair, Gorgoneion',
+        body: 'Both terrifying guardian and tragic figure, Medusa’s visage became a potent protective emblem across ancient temples.',
+        bodyFa: 'چهره مدوسا در جهان باستان هم نماد هراس و هم طلسمی محافظ بر سردر معابد و سپرهای جنگاوران بود.',
+        related: ['greek', 'athena']
+      },
+
+      // --- LEGENDARY STORIES & EPICS (6) ---
+      {
+        id: 'titanomachy', type: 'Story', tradition: 'Greek', numeral: '01', readTime: '8 MIN READ',
+        title: 'The Titanomachy', titleFa: 'تایتانوماکی (نبرد تایتان‌ها)', origin: 'Greek', originFa: 'یونانی', period: 'Hesiod (c. 700 BCE)',
+        img: 'https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&w=600&q=75',
+        summary: 'The ten-year cosmic war in which the younger Olympians overthrew the primordial Titans.',
+        summaryFa: 'نبرد ده‌ساله کیهانی که در آن ایزدان المپ بر تایتان‌های نخستین پیروز شدند.',
+        primarySource: 'Hesiod’s Theogony.', variations: 'Fragments of a lost epic preserve alternative details.',
+        symbols: 'Tartarus, Thunderbolt',
+        body: 'Shaking earth and sea for a decade, the struggle between Mount Olympus and Mount Othrys ended only when Zeus armed himself with thunder crafted by the Cyclopes.',
+        bodyFa: 'این نبرد ده سال آسمان و دریا را لرزاند و تنها با اتحاد زئوس با سیکلوپ‌ها و آذرخش آسمانی پایان یافت.',
+        related: ['greek', 'zeus']
+      },
+      {
+        id: 'gilgamesh', type: 'Story', tradition: 'Mesopotamian', numeral: '02', readTime: '11 MIN READ',
+        title: 'The Epic of Gilgamesh', titleFa: 'حماسه گیلگمش', origin: 'Mesopotamian', originFa: 'بین‌النهرین', period: 'c. 2100 – 1200 BCE',
+        img: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=600&q=75',
+        summary: 'A grieving king crosses the waters of death seeking immortality after losing his companion Enkidu.',
+        summaryFa: 'پادشاهی سوگوار که پس از مرگ یارش انکیدو، برای یافتن جاودانگی از آب‌های مرگ می‌گذرد.',
+        primarySource: 'Standard Babylonian Version (Twelve Tablets).', variations: 'Earliest surviving great literary epic.',
+        symbols: 'Plant of Youth, Cedar Forest',
+        body: 'Humbled by grief and the tale of the Flood, Gilgamesh returns to Uruk understanding that enduring meaning resides in human memory and creation.',
+        bodyFa: 'گیلگمش در پایان سفر درمی‌یابد که جاودانگی نه در عمر بی‌پایان، بلکه در آثار و خاطره نیک انسان‌هاست.',
+        related: ['mesopotamian']
+      },
+      {
+        id: 'rostam-sohrab', type: 'Story', tradition: 'Persian', numeral: '03', readTime: '9 MIN READ',
+        title: 'Shahnameh: Rostam & Sohrab', titleFa: 'شاهنامه: رستم و سهراب', origin: 'Persian', originFa: 'ایرانی', period: 'Shahnameh (1010 CE)',
+        img: 'https://images.unsplash.com/photo-1565008576549-57569a49371d?auto=format&fit=crop&w=600&q=75',
+        summary: 'The searing tragedy of Iran’s greatest champion unknowingly fighting his own son.',
+        summaryFa: 'تراژدی جان‌سوز نبرد ناخواسته بزرگ‌ترین پهلوان ایران با پسر خویش.',
+        primarySource: 'Ferdowsi’s Shahnameh.', variations: 'Adapted globally in poetry, theater, and opera.',
+        symbols: 'Onyx Armband, Rakhsh',
+        body: 'Driven by royal deceit and unspoken identity, father and son clash beneath indifferent skies—recognizing the onyx armband only after the mortal blow.',
+        bodyFa: 'در پی نیرنگ و ناشناختگی، پدر و پسر رو در روی هم می‌ایستند و مهره بازو تنها زمانی آشکار می‌شود که دیگر دیر شده است.',
+        related: ['persian', 'simurgh']
+      },
+      {
+        id: 'ragnarok', type: 'Story', tradition: 'Norse', numeral: '04', readTime: '7 MIN READ',
+        title: 'Ragnarök', titleFa: 'رگناروک', origin: 'Norse', originFa: 'نورس', period: 'Poetic Edda',
+        img: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=600&q=75',
+        summary: 'The twilight of the gods culminating in fire, flood, and the quiet rebirth of a green earth.',
+        summaryFa: 'شامگاه ایزدان که با آتش و طوفان آغاز می‌شود و به نوزایش زمینی سرسبز می‌انجامد.',
+        primarySource: 'Völuspá (Poetic Edda).', variations: 'Scholars note motifs of apocalyptic renewal.',
+        symbols: 'Fimbulwinter, Gjallarhorn',
+        body: 'Following three endless winters, Fenrir breaks free and the gods fall beside monsters—yet from the ash a new sun and earth emerge.',
+        bodyFa: 'پس از سه زمستان بی‌پایان، فنریر بند می‌گسلد؛ اما از میان خاکستر جهان کهن، خورشیدی نو و زمینی سبز برمی‌خیزد.',
+        related: ['norse', 'odin', 'fenrir']
+      },
+      {
+        id: 'isis-osiris', type: 'Story', tradition: 'Egyptian', numeral: '05', readTime: '6 MIN READ',
+        title: 'The Journey of Isis & Osiris', titleFa: 'سفر ایزیس و اوزیریس', origin: 'Egyptian', originFa: 'مصری', period: 'Pyramid Texts / Plutarch',
+        img: 'https://images.unsplash.com/photo-1539768942893-daf53e448371?auto=format&fit=crop&w=600&q=75',
+        summary: 'Devotion beyond death as Isis gathers the scattered body of Osiris to restore eternal renewal.',
+        summaryFa: 'وفاداری فراسوی مرگ؛ گردآوری پیکر اوزیریس به دست ایزیس و نوزایش ابدی.',
+        primarySource: 'Pyramid Texts; Plutarch (c. 100 CE).', variations: 'Plutarch systematizes older Egyptian hymns.',
+        symbols: 'Djed Pillar, Knot of Isis',
+        body: 'Betrayed by Set, Osiris is restored through Isis’s magic and devotion, becoming lord of the afterlife and father of Horus.',
+        bodyFa: 'اوزیریس با جادو و عشق ایزیس دوباره به زندگی بازمی‌گردد و فرمانروای جهان پسین می‌شود.',
+        related: ['egyptian', 'anubis', 'isis']
+      },
+      {
+        id: 'amaterasu-story', type: 'Story', tradition: 'Japanese', numeral: '06', readTime: '5 MIN READ',
+        title: 'Amaterasu & the Cave', titleFa: 'آماتراسو و غار آسمانی', origin: 'Japanese', originFa: 'ژاپنی', period: 'Kojiki (712 CE)',
+        img: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=600&q=75',
+        summary: 'When the sun goddess retreats in sorrow, the kami coax light back with laughter and a sacred mirror.',
+        summaryFa: 'آنگاه که الهه خورشید در غار پنهان می‌شود و کامی‌ها با موسیقی و آینه نور را بازمی‌گردانند.',
+        primarySource: 'Kojiki (712 CE); Nihon Shoki.', variations: 'Archetype of traditional Kagura sacred dance.',
+        symbols: 'Yata no Kagami, Sakaki Tree',
+        body: 'Sealing herself inside Ama-no-Iwato, Amaterasu plunges the cosmos into night until music, dance, and her own reflection draw her back.',
+        bodyFa: 'جهان در تاریکی فرو می‌رود تا آنکه شوق موسیقی و دیدن بازتاب چهره‌اش در آینه، آماتراسو را به آسمان بازمی‌گرداند.',
+        related: ['japanese', 'amaterasu']
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE & HELPERS
+    // =========================================================================
+    let lang = 'en';
+    let currentDossierId = null;
+    let favorites = JSON.parse(localStorage.getItem('mythos_photo_favs') || '[]');
+    let tradFilter = 'All';
+    let discTrad = 'All';
+    let discType = 'All';
+
+    const t = (en, fa) => (lang === 'fa' && fa ? fa : en);
+
+    function saveFavs() {
+      localStorage.setItem('mythos_photo_favs', JSON.stringify(favorites));
+      const badge = document.getElementById('fav-badge');
+      badge.textContent = favorites.length;
+      badge.classList.toggle('hidden', favorites.length === 0);
+    }
+
+    // =========================================================================
+    // 4. RENDER SECTIONS (REAL PHOTOGRAPHY EVERYWHERE)
+    // =========================================================================
+    function renderTraditionFilters() {
+      const list = ['All', 'Greek', 'Norse', 'Egyptian', 'Persian', 'Japanese', 'Mesopotamian'];
+      document.getElementById('tradition-filters').innerHTML = list.map(tr => `
+        <button onclick="setTradFilter('${tr}')" class="px-4 py-1.5 rounded-full transition-colors ${tradFilter === tr ? 'bg-ivory text-obsidian font-medium' : 'border hairline text-silver hover:text-ivory'}">${tr}</button>
+      `).join('');
+    }
+
+    function setTradFilter(tr) {
+      tradFilter = tr;
+      renderTraditionFilters();
+      renderMythologies();
+    }
+
+    function renderMythologies() {
+      const items = ENTRIES.filter(e => e.type === 'Mythology' && (tradFilter === 'All' || e.tradition === tradFilter));
+      document.getElementById('mythologies-grid').innerHTML = items.map(e => `
+        <article onclick="openDossier('${e.id}')" class="group ${tradFilter === 'All' ? e.span : 'md:col-span-6'} cursor-pointer relative overflow-hidden rounded-sm bg-panel border hairline min-h-[290px] sm:min-h-[340px] flex flex-col justify-end">
+          <img
+            src="${e.img}"
+            onerror="this.onerror=null;this.src='${FALLBACK_IMG}';"
+            alt="${e.title}"
+            loading="lazy"
+            class="absolute inset-0 w-full h-full object-cover photo-img"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/55 to-transparent"></div>
+          <div class="relative z-10 p-7 sm:p-9">
+            <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-gold mb-2">
+              <span>${t(e.origin, e.originFa)}</span>
+              <span class="text-ivory/75">${e.period}</span>
+            </div>
+            <h3 class="font-display text-3xl sm:text-4xl text-ivory font-normal group-hover:text-gold transition-colors">${t(e.title, e.titleFa)}</h3>
+            <p class="text-xs sm:text-sm text-ivory/75 mt-2 max-w-md line-clamp-2">${t(e.summary, e.summaryFa)}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderGods() {
+      const gods = ENTRIES.filter(e => e.type === 'Deity');
+      document.getElementById('gods-grid').innerHTML = gods.map((e, i) => `
+        <article onclick="openDossier('${e.id}')" class="group cursor-pointer flex flex-col">
+          <div class="relative aspect-[3/4] overflow-hidden rounded-sm bg-panel border hairline mb-4">
+            <img
+              src="${e.img}"
+              onerror="this.onerror=null;this.src='${FALLBACK_IMG}';"
+              alt="${e.title}"
+              loading="lazy"
+              class="w-full h-full object-cover object-top photo-img"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-obsidian/20"></div>
+            <div class="absolute top-4 left-4 text-[10px] uppercase tracking-[0.22em] text-ivory/80">0${i + 1}</div>
+            <div class="absolute bottom-4 left-4 right-4 text-[10px] uppercase tracking-[0.22em] text-gold">${t(e.origin, e.originFa)}</div>
+          </div>
+          <h3 class="font-display text-2xl sm:text-3xl text-ivory group-hover:text-gold transition-colors">${t(e.title, e.titleFa)}</h3>
+          <p class="text-xs text-silver mt-1 line-clamp-1">${t(e.summary, e.summaryFa)}</p>
+        </article>
+      `).join('');
+    }
+
+    function renderCreatures() {
+      const creatures = ENTRIES.filter(e => e.type === 'Creature');
+      document.getElementById('creatures-strip').innerHTML = creatures.map((e, i) => `
+        <article onclick="openDossier('${e.id}')" class="group shrink-0 w-[82vw] sm:w-[350px] lg:w-[390px] cursor-pointer rounded-sm bg-panel border hairline overflow-hidden flex flex-col">
+          <div class="relative aspect-[16/10] overflow-hidden">
+            <img
+              src="${e.img}"
+              onerror="this.onerror=null;this.src='${FALLBACK_IMG}';"
+              alt="${e.title}"
+              loading="lazy"
+              class="w-full h-full object-cover photo-img"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent"></div>
+            <span class="absolute top-4 right-4 text-[10px] uppercase tracking-[0.2em] text-gold bg-obsidian/75 backdrop-blur px-2.5 py-1 rounded-full">${t(e.origin, e.originFa)}</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-[10px] uppercase tracking-[0.22em] text-silver mb-1.5">Plate 0${i + 1} • Bestiary</div>
+              <h3 class="font-display text-3xl text-ivory group-hover:text-gold transition-colors">${t(e.title, e.titleFa)}</h3>
+              <p class="text-xs text-silver mt-2 leading-relaxed line-clamp-2">${t(e.summary, e.summaryFa)}</p>
+            </div>
+            <div class="mt-5 text-[11px] uppercase tracking-[0.2em] text-gold flex items-center gap-2">
+              <span>${t('Inspect Plate', 'مشاهده لوح')}</span>
+              <span class="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform rtl:rotate-180">→</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderStories() {
+      const stories = ENTRIES.filter(e => e.type === 'Story');
+      document.getElementById('stories-list').innerHTML = stories.map(e => `
+        <article onclick="openDossier('${e.id}')" class="group py-6 hairline-b cursor-pointer grid grid-cols-12 items-center gap-4 hover:bg-white/[0.02] px-2 -mx-2 transition-colors">
+          <div class="col-span-2 sm:col-span-1 font-display text-2xl sm:text-3xl text-gold/80">${e.numeral}</div>
+          <div class="col-span-3 sm:col-span-2 aspect-[4/3] overflow-hidden rounded-sm border hairline bg-panel">
+            <img
+              src="${e.img}"
+              onerror="this.onerror=null;this.src='${FALLBACK_IMG}';"
+              alt="${e.title}"
+              loading="lazy"
+              class="w-full h-full object-cover photo-img"
+            />
+          </div>
+          <div class="col-span-7 sm:col-span-6">
+            <h3 class="font-display text-xl sm:text-3xl text-ivory group-hover:text-gold transition-colors">${t(e.title, e.titleFa)}</h3>
+            <p class="text-xs text-silver mt-1 line-clamp-1">${t(e.summary, e.summaryFa)}</p>
+          </div>
+          <div class="hidden sm:flex col-span-3 flex-col items-end text-[10px] uppercase tracking-[0.18em] text-silver">
+            <span class="text-ivory/80">${t(e.origin, e.originFa)}</span>
+            <span class="mt-1">${e.readTime}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderDiscoveryChips() {
+      const trads = ['All', 'Greek', 'Norse', 'Egyptian', 'Persian', 'Japanese', 'Mesopotamian'];
+      const types = ['All', 'Mythology', 'Deity', 'Creature', 'Story'];
+      document.getElementById('disc-trad-chips').innerHTML = trads.map(tr =>
+        `<button onclick="discTrad='${tr}';renderDiscoveryChips();renderDiscoveryResults();" class="px-3.5 py-1.5 rounded-full text-xs border hairline transition-colors ${discTrad === tr ? 'bg-ivory text-obsidian font-medium' : 'text-silver hover:text-ivory'}">${tr}</button>`
+      ).join('');
+      document.getElementById('disc-type-chips').innerHTML = types.map(ty =>
+        `<button onclick="discType='${ty}';renderDiscoveryChips();renderDiscoveryResults();" class="px-3.5 py-1.5 rounded-full text-xs border hairline transition-colors ${discType === ty ? 'bg-ivory text-obsidian font-medium' : 'text-silver hover:text-ivory'}">${ty}</button>`
+      ).join('');
+    }
+
+    function resetDiscovery() {
+      discTrad = 'All'; discType = 'All';
+      renderDiscoveryChips(); renderDiscoveryResults();
+    }
+
+    function renderDiscoveryResults() {
+      const hits = ENTRIES.filter(e =>
+        (discTrad === 'All' || e.tradition === discTrad) &&
+        (discType === 'All' || e.type === discType)
+      );
+      document.getElementById('discovery-count').textContent = t(`Showing ${hits.length} entries`, `${hits.length} مدخل نمایش داده شد`);
+      document.getElementById('discovery-results').innerHTML = hits.length
+        ? hits.map(e => `
+          <button onclick="openDossier('${e.id}')" class="group text-left rtl:text-right p-3 rounded-sm bg-panel border hairline hover:border-gold/45 transition-colors flex items-center gap-4">
+            <img src="${e.img}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';" alt="${e.title}" class="w-16 h-16 rounded-sm object-cover shrink-0 border hairline" />
+            <div class="min-w-0 flex-1">
+              <div class="text-[10px] uppercase tracking-[0.2em] text-gold mb-0.5">${e.type} • ${t(e.origin, e.originFa)}</div>
+              <div class="font-display text-xl text-ivory group-hover:text-gold transition-colors truncate">${t(e.title, e.titleFa)}</div>
+              <div class="text-[11px] text-silver line-clamp-1">${t(e.summary, e.summaryFa)}</div>
+            </div>
+          </button>
+        `).join('')
+        : `<div class="col-span-full py-12 text-center text-sm text-silver border hairline rounded-sm">${t('No entries match the selected filters.', 'هیچ مدخلی با این فیلترها یافت نشد.')}</div>`;
+    }
+
+    // =========================================================================
+    // 5. DOSSIER MODAL, SEARCH, FAVORITES & LANGUAGE
+    // =========================================================================
+    function openDossier(id) {
+      const e = ENTRIES.find(x => x.id === id);
+      if (!e) return;
+      currentDossierId = id;
+      updateDossierFavBtn();
+
+      const related = (e.related || []).map(rid => ENTRIES.find(x => x.id === rid)).filter(Boolean);
+      document.getElementById('dossier-content').innerHTML = `
+        <div class="relative aspect-[21/9] min-h-[240px] bg-panel overflow-hidden hairline-b">
+          <img src="${e.img}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';" alt="${e.title}" class="w-full h-full object-cover object-center brightness-75" />
+          <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/35 to-transparent"></div>
+          <div class="absolute bottom-6 left-6 right-6 sm:bottom-8 sm:left-10 sm:right-10">
+            <span class="inline-block text-[10px] uppercase tracking-[0.25em] text-gold mb-2">${e.type} • ${t(e.origin, e.originFa)}</span>
+            <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl text-ivory font-normal leading-none">${t(e.title, e.titleFa)}</h2>
+            <p class="text-xs text-silver mt-2 tracking-wider">${e.native}</p>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-4 space-y-5 text-xs hairline-b lg:hairline-b-0 pb-8 lg:pb-0 lg:hairline-r lg:pr-8">
+            <div>
+              <div class="uppercase tracking-[0.2em] text-silver mb-1">${t('Origin', 'خاستگاه')}</div>
+              <div class="text-ivory font-medium">${t(e.origin, e.originFa)}</div>
+            </div>
+            <div>
+              <div class="uppercase tracking-[0.2em] text-silver mb-1">${t('Period', 'دوره تاریخی')}</div>
+              <div class="text-ivory font-medium">${e.period}</div>
+            </div>
+            <div>
+              <div class="uppercase tracking-[0.2em] text-silver mb-1">${t('Sacred Symbols', 'نمادهای مقدس')}</div>
+              <div class="text-ivory font-medium">${e.symbols}</div>
+            </div>
+            <div>
+              <div class="uppercase tracking-[0.2em] text-gold mb-1">${t('Primary Sources', 'منابع اصیل')}</div>
+              <div class="text-ivory/85 italic leading-relaxed">${e.primarySource}</div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 space-y-6">
+            <p class="font-display text-2xl sm:text-[28px] text-ivory leading-snug">${t(e.summary, e.summaryFa)}</p>
+            <p class="text-[15px] text-ivory/85 leading-[1.85]">${t(e.body, e.bodyFa)}</p>
+
+            <div class="p-5 bg-panel border hairline rounded-sm text-xs space-y-1.5">
+              <div class="uppercase tracking-[0.2em] text-gold">${t('Regional Variations & Context', 'روایت‌های گوناگون و بافت تاریخی')}</div>
+              <p class="text-silver leading-relaxed">${e.variations}</p>
+            </div>
+
+            ${related.length ? `
+              <div class="pt-6 hairline-t">
+                <div class="text-[11px] uppercase tracking-[0.22em] text-silver mb-4">${t('Connected Entries', 'مدخل‌های مرتبط')}</div>
+                <div class="flex flex-wrap gap-2.5">
+                  ${related.map(r => `<button onclick="openDossier('${r.id}')" class="px-4 py-2 rounded-full border hairline hover:border-gold text-xs text-ivory hover:text-gold transition-colors">${t(r.title, r.titleFa)}</button>`).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('dossier-overlay').classList.remove('closed');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDossier() {
+      document.getElementById('dossier-overlay').classList.add('closed');
+      document.body.style.overflow = '';
+    }
+
+    function updateDossierFavBtn() {
+      if (!currentDossierId) return;
+      const saved = favorites.includes(currentDossierId);
+      const btn = document.getElementById('dossier-fav-btn');
+      btn.classList.toggle('border-gold', saved);
+      btn.classList.toggle('text-gold', saved);
+      btn.querySelector('svg').setAttribute('fill', saved ? 'currentColor' : 'none');
+      document.getElementById('dossier-fav-label').textContent = saved ? I18N[lang].saved : I18N[lang].save;
+    }
+
+    function toggleDossierFavorite() {
+      if (!currentDossierId) return;
+      const i = favorites.indexOf(currentDossierId);
+      if (i >= 0) favorites.splice(i, 1); else favorites.push(currentDossierId);
+      saveFavs();
+      updateDossierFavBtn();
+    }
+
+    function openSearch() {
+      document.getElementById('search-overlay').classList.remove('hidden');
+      const inp = document.getElementById('search-input');
+      inp.placeholder = I18N[lang].search_placeholder;
+      inp.value = '';
+      inp.focus();
+      renderSearch('');
+    }
+    function closeSearch() { document.getElementById('search-overlay').classList.add('hidden'); }
+
+    function renderSearch(q) {
+      const term = (q || '').trim().toLowerCase();
+      const hits = ENTRIES.filter(e =>
+        !term ||
+        e.title.toLowerCase().includes(term) ||
+        (e.titleFa && e.titleFa.includes(term)) ||
+        e.tradition.toLowerCase().includes(term) ||
+        e.type.toLowerCase().includes(term) ||
+        e.summary.toLowerCase().includes(term)
+      );
+      document.getElementById('search-results').innerHTML = hits.length
+        ? hits.map(e => `
+          <button onclick="closeSearch(); openDossier('${e.id}')" class="w-full p-2.5 rounded-sm hover:bg-panel flex items-center gap-4 text-left rtl:text-right transition-colors">
+            <img src="${e.img}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';" alt="${e.title}" class="w-12 h-12 rounded-sm object-cover shrink-0 border hairline" />
+            <div class="flex-1 min-w-0">
+              <div class="font-display text-xl text-ivory truncate">${t(e.title, e.titleFa)}</div>
+              <div class="text-[11px] text-silver">${t(e.origin, e.originFa)} • ${e.period}</div>
+            </div>
+            <span class="text-[10px] uppercase tracking-[0.2em] text-gold shrink-0">${e.type}</span>
+          </button>
+        `).join('')
+        : `<p class="p-8 text-center text-sm text-silver">${t('No entries found.', 'موردی یافت نشد.')}</p>`;
+    }
+
+    function openFavorites() {
+      const list = document.getElementById('fav-list');
+      list.innerHTML = favorites.length
+        ? favorites.map(id => {
+            const e = ENTRIES.find(x => x.id === id);
+            return e ? `<button onclick="closeFavorites(); openDossier('${e.id}')" class="w-full p-3 rounded-sm bg-panel border hairline hover:border-gold/45 text-left rtl:text-right flex items-center gap-3 transition-colors">
+              <img src="${e.img}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';" alt="${e.title}" class="w-14 h-14 rounded-sm object-cover shrink-0" />
+              <div>
+                <div class="text-[10px] uppercase tracking-[0.2em] text-gold">${e.type}</div>
+                <div class="font-display text-xl text-ivory">${t(e.title, e.titleFa)}</div>
+              </div>
+            </button>` : '';
+          }).join('')
+        : `<p class="text-sm text-silver text-center py-12">${t('Your reading list is empty.', 'فهرست مطالعه شما خالی است.')}</p>`;
+      document.getElementById('fav-drawer').classList.remove('closed');
+    }
+    function closeFavorites() { document.getElementById('fav-drawer').classList.add('closed'); }
+    function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('closed'); }
+
+    function toggleLanguage() {
+      lang = lang === 'en' ? 'fa' : 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+      document.getElementById('lang-toggle').textContent = lang === 'fa' ? 'EN' : 'FA';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.dataset.i18n;
+        if (I18N[lang][k]) el.textContent = I18N[lang][k];
+      });
+      renderMythologies();
+      renderGods();
+      renderCreatures();
+      renderStories();
+      renderDiscoveryResults();
+    }
+
+    // =========================================================================
+    // 6. INIT & EVENTS
+    // =========================================================================
+    window.addEventListener('scroll', () => {
+      document.getElementById('site-header').classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault(); openSearch();
+      }
+      if (e.key === 'Escape') {
+        closeSearch(); closeDossier(); closeFavorites();
+      }
+    });
+
+    window.addEventListener('load', () => {
+      saveFavs();
+      renderTraditionFilters();
+      renderMythologies();
+      renderGods();
+      renderCreatures();
+      renderStories();
+      renderDiscoveryChips();
+      renderDiscoveryResults();
+
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('visible'); });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    });
+  </script>
+</body>
+</html>
